@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kayla's iPhone 17e Quest — 12 Week Challenge</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0d0e10; --bg2:#16181c; --ink:#f5f1e8; --ink-dim:#9a9388;
+    --accent:#ff5722; --accent2:#ffd166; --green:#7cb342; --line:#2a2c30;
+    --gold:#d4a72c; --purple:#a78bfa;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:'Fraunces',Georgia,serif;min-height:100vh;
+    background-image:radial-gradient(circle at 15% 10%, rgba(255,87,34,0.08), transparent 40%),radial-gradient(circle at 85% 90%, rgba(255,209,102,0.06), transparent 50%);}
+  .grain{position:fixed;inset:0;pointer-events:none;opacity:0.04;z-index:1;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence baseFrequency='0.9'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");}
+  .wrap{max-width:1100px;margin:0 auto;padding:40px 28px 80px;position:relative;z-index:2}
+  header{margin-bottom:48px;border-bottom:1px solid var(--line);padding-bottom:32px}
+  .eyebrow{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.2em;color:var(--accent);text-transform:uppercase;margin-bottom:14px}
+  h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(56px,9vw,108px);line-height:0.92;letter-spacing:-0.01em;margin-bottom:20px}
+  h1 .it{font-family:'Fraunces',serif;font-style:italic;font-weight:400;color:var(--accent2)}
+  .sub{font-size:17px;color:var(--ink-dim);max-width:680px;line-height:1.5}
+  .sub b{color:var(--ink);font-weight:600}
+  h2.section{font-family:'Bebas Neue',sans-serif;font-size:34px;letter-spacing:0.04em;margin:48px 0 18px;border-bottom:1px solid var(--line);padding-bottom:12px}
+  .dash{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:36px 0 48px}
+  .stat{background:var(--bg2);border:1px solid var(--line);padding:20px;border-radius:6px;position:relative;overflow:hidden}
+  .stat::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:var(--accent)}
+  .stat:nth-child(2)::before{background:var(--accent2)}
+  .stat:nth-child(3)::before{background:var(--green)}
+  .stat:nth-child(4)::before{background:var(--gold)}
+  .stat-label{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.15em;color:var(--ink-dim);text-transform:uppercase;margin-bottom:8px}
+  .stat-num{font-family:'Bebas Neue',sans-serif;font-size:42px;line-height:1}
+  .stat-foot{font-size:12px;color:var(--ink-dim);margin-top:6px}
+  .megabar{margin:32px 0 52px}
+  .megabar-label{display:flex;justify-content:space-between;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:10px}
+  .megabar-track{height:14px;background:var(--bg2);border:1px solid var(--line);border-radius:7px;overflow:hidden;position:relative}
+  .megabar-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2),var(--gold));transition:width 0.6s cubic-bezier(.2,.8,.2,1);width:0%;position:relative}
+  .megabar-fill::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,0.2),transparent)}
+  .phases{display:flex;gap:0;border-bottom:1px solid var(--line);margin-bottom:32px}
+  .phase-tab{flex:1;padding:18px 16px;background:none;border:none;color:var(--ink-dim);font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:0.08em;cursor:pointer;border-bottom:2px solid transparent;transition:all 0.2s;text-align:left}
+  .phase-tab:hover{color:var(--ink)}
+  .phase-tab.active{color:var(--ink);border-bottom-color:var(--accent)}
+  .phase-tab small{display:block;font-family:'DM Mono',monospace;font-size:9px;color:var(--ink-dim);letter-spacing:0.2em;margin-top:4px;font-weight:400}
+  .week{background:var(--bg2);border:1px solid var(--line);border-radius:8px;margin-bottom:14px;overflow:hidden;transition:all 0.3s}
+  .week.complete{border-color:var(--green)}
+  .week-head{padding:18px 22px;display:flex;align-items:center;gap:18px;cursor:pointer;user-select:none}
+  .week-head:hover{background:rgba(255,255,255,0.02)}
+  .week-num{font-family:'Bebas Neue',sans-serif;font-size:34px;color:var(--accent2);min-width:54px}
+  .week-title{flex:1}
+  .week-title h3{font-family:'Fraunces',serif;font-size:18px;font-weight:600;margin-bottom:3px}
+  .week-title p{font-size:13px;color:var(--ink-dim);font-style:italic}
+  .week-prog{font-family:'DM Mono',monospace;font-size:13px;color:var(--ink-dim);min-width:50px;text-align:right}
+  .week-chev{transition:transform 0.3s;color:var(--ink-dim);font-size:22px}
+  .week.open .week-chev{transform:rotate(90deg)}
+  .week-body{max-height:0;overflow:hidden;transition:max-height 0.5s ease}
+  .week.open .week-body{max-height:3000px}
+  .week-content{padding:0 22px 22px;border-top:1px solid var(--line);padding-top:18px;margin-top:4px}
+  .group{margin-bottom:18px}
+  .group-label{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:10px;padding-bottom:6px;border-bottom:1px dashed var(--line);display:flex;align-items:center;gap:8px}
+  .group-label .badge{background:var(--accent);color:var(--bg);padding:2px 7px;font-size:9px;border-radius:3px;letter-spacing:0.1em}
+  .group-label.read .badge{background:var(--accent2);color:var(--bg)}
+  .group-label.body .badge{background:var(--green);color:var(--bg)}
+  .task{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.03);cursor:pointer;transition:opacity 0.2s}
+  .task:last-child{border-bottom:none}
+  .task:hover{opacity:0.85}
+  .check{width:22px;height:22px;border:1.5px solid var(--ink-dim);border-radius:5px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;transition:all 0.2s;background:transparent}
+  .task.done .check{background:var(--green);border-color:var(--green)}
+  .task.done .check::after{content:'✓';color:var(--bg);font-weight:bold;font-size:14px;font-family:sans-serif}
+  .task-text{flex:1;font-size:14.5px;line-height:1.5}
+  .task.done .task-text{color:var(--ink-dim);text-decoration:line-through;text-decoration-color:rgba(154,147,136,0.4)}
+  .task-meta{font-family:'DM Mono',monospace;font-size:10px;color:var(--ink-dim);letter-spacing:0.05em;margin-top:3px}
+  .tokens{background:var(--bg2);border:1px dashed var(--gold);padding:18px 22px;border-radius:6px;margin:24px 0;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .tokens-info{flex:1;min-width:200px}
+  .tokens-info h4{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:0.05em;color:var(--gold);margin-bottom:4px}
+  .tokens-info p{font-size:12.5px;color:var(--ink-dim);line-height:1.5}
+  .token-row{display:flex;gap:8px}
+  .joker{width:38px;height:38px;border:1.5px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:18px;color:var(--gold);cursor:pointer;transition:all 0.2s;background:transparent}
+  .joker:hover{background:var(--gold);color:var(--bg)}
+  .joker.used{opacity:0.25;cursor:not-allowed}
+  .joker.used:hover{background:transparent;color:var(--gold)}
+  .book-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+  .book{background:var(--bg2);border:1px solid var(--line);padding:18px 20px;border-radius:6px;position:relative;transition:all 0.2s}
+  .book:hover{border-color:var(--accent)}
+  .book-tier{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.2em;text-transform:uppercase;margin-bottom:8px}
+  .book-tier.t1{color:var(--green)}
+  .book-tier.t2{color:var(--accent2)}
+  .book-tier.t3{color:var(--purple)}
+  .book-title{font-family:'Fraunces',serif;font-size:17px;font-weight:600;line-height:1.3;margin-bottom:4px}
+  .book-author{font-size:13px;color:var(--ink-dim);font-style:italic;margin-bottom:10px}
+  .book-why{font-size:13px;line-height:1.5;color:var(--ink)}
+  .book-pages{font-family:'DM Mono',monospace;font-size:10px;color:var(--ink-dim);margin-top:10px;letter-spacing:0.1em}
+  .reward-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+  .reward{background:var(--bg2);border:1px solid var(--line);padding:18px;border-radius:6px;position:relative}
+  .reward.unlocked{border-color:var(--gold);background:linear-gradient(135deg,var(--bg2),rgba(212,167,44,0.06))}
+  .reward-when{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.15em;color:var(--accent);text-transform:uppercase;margin-bottom:6px}
+  .reward.unlocked .reward-when{color:var(--gold)}
+  .reward-what{font-family:'Fraunces',serif;font-size:15px;line-height:1.4}
+  .reward-lock{position:absolute;top:14px;right:14px;font-size:14px;opacity:0.5}
+  .rules{background:var(--bg2);border:1px solid var(--line);padding:28px 32px;border-radius:8px;margin-top:28px}
+  .rules h3{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:0.04em;margin-bottom:18px;color:var(--accent2)}
+  .rules ol{padding-left:22px;font-size:14.5px;line-height:1.7}
+  .rules li{margin-bottom:8px;color:var(--ink)}
+  .rules li b{color:var(--accent2)}
+  .reset{margin-top:32px;text-align:center}
+  .reset button{background:transparent;border:1px solid var(--line);color:var(--ink-dim);font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.15em;padding:10px 20px;text-transform:uppercase;cursor:pointer;border-radius:4px;transition:all 0.2s}
+  .reset button:hover{border-color:var(--accent);color:var(--accent)}
+  @media (max-width:680px){.dash{grid-template-columns:repeat(2,1fr)}.phase-tab{font-size:14px;padding:14px 8px}.week-head{flex-wrap:wrap}h1{font-size:48px}}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">12-week protocol · earn the iphone 17e</div>
+    <h1>Kayla's<br><span class="it">Quest.</span></h1>
+    <p class="sub">Three phases. <b>Eight books</b>. Twelve weeks of work. The phone isn't a gift — it's a <b>receipt</b> for what you built. Read deep. Train smart. Write what you think. Show up on the days you don't want to.</p>
+  </header>
+  <div class="dash">
+    <div class="stat"><div class="stat-label">Overall progress</div><div class="stat-num" id="pct">0%</div><div class="stat-foot">of 12 weeks complete</div></div>
+    <div class="stat"><div class="stat-label">Books finished</div><div class="stat-num" id="books">0/8</div><div class="stat-foot">w/ written analysis</div></div>
+    <div class="stat"><div class="stat-label">Streak</div><div class="stat-num" id="streak">0</div><div class="stat-foot">consecutive weeks complete</div></div>
+    <div class="stat"><div class="stat-label">Joker tokens left</div><div class="stat-num" id="tokens-left">9</div><div class="stat-foot">3 per phase · skip a day</div></div>
+  </div>
+  <div class="megabar">
+    <div class="megabar-label"><span>The Path</span><span id="megabar-text">0 / 0 tasks</span></div>
+    <div class="megabar-track"><div class="megabar-fill" id="megabar"></div></div>
+  </div>
+  <h2 class="section">The 12 weeks</h2>
+  <div class="phases">
+    <button class="phase-tab active" data-phase="1">Phase I — Foundation<small>weeks 1–4 · 2 books · build base</small></button>
+    <button class="phase-tab" data-phase="2">Phase II — Build<small>weeks 5–8 · 3 books · deeper reading</small></button>
+    <button class="phase-tab" data-phase="3">Phase III — Earn<small>weeks 9–12 · 3 books · adult-level</small></button>
+  </div>
+  <div id="weeks-container"></div>
+  <div class="tokens">
+    <div class="tokens-info"><h4>Joker tokens</h4><p>Bad day? Migraine? Brain fog? Spend a token, skip a day, no questions. You get 3 per phase. They don't roll over — use them or lose them.</p></div>
+    <div class="token-row" id="token-row"></div>
+  </div>
+  <h2 class="section">The book list</h2>
+  <p style="color:var(--ink-dim);margin-bottom:22px;font-size:14.5px;line-height:1.6;max-width:780px">8 books, escalating in difficulty. Pick from these — or propose your own subject to dad's approval. <b style="color:var(--green)">Tier 1</b> books are accessible. <b style="color:var(--accent2)">Tier 2</b> are stretch reads. <b style="color:var(--purple)">Tier 3</b> are proper adult-level. You must read at least 2 of each tier. <b style="color:var(--ink)">No re-reads of books you've already done.</b></p>
+  <h3 style="font-family:'Bebas Neue';font-size:20px;color:var(--green);margin:18px 0 12px;letter-spacing:0.05em">Tier 1 — Foundation reads (Phase I)</h3>
+  <div class="book-grid">
+    <div class="book"><div class="book-tier t1">Tier 1 · YA literary</div><div class="book-title">The Book Thief</div><div class="book-author">Markus Zusak</div><div class="book-why">Death narrates. Nazi Germany through a child's eyes. Heartbreaking, lyrical, will stay with you.</div><div class="book-pages">~552 pages</div></div>
+    <div class="book"><div class="book-tier t1">Tier 1 · YA fiction</div><div class="book-title">The Hate U Give</div><div class="book-author">Angie Thomas</div><div class="book-why">A teenage girl witnesses a police shooting. About race, voice, and what it costs to speak up.</div><div class="book-pages">~444 pages</div></div>
+    <div class="book"><div class="book-tier t1">Tier 1 · YA fantasy</div><div class="book-title">The Name of the Wind</div><div class="book-author">Patrick Rothfuss</div><div class="book-why">If you want fantasy, this is the gold standard. Beautiful prose, complex hero, magic system that makes sense.</div><div class="book-pages">~662 pages</div></div>
+    <div class="book"><div class="book-tier t1">Tier 1 · memoir</div><div class="book-title">I Am Malala</div><div class="book-author">Malala Yousafzai</div><div class="book-why">A girl your age stood up to the Taliban for the right to read books. Hard to finish this and not feel changed.</div><div class="book-pages">~327 pages</div></div>
+    <div class="book"><div class="book-tier t1">Tier 1 · sport psychology</div><div class="book-title">Mindset</div><div class="book-author">Carol Dweck</div><div class="book-why">Fixed vs growth mindset. Will change how you think about training, failure, and competition. Useful immediately.</div><div class="book-pages">~276 pages</div></div>
+  </div>
+  <h3 style="font-family:'Bebas Neue';font-size:20px;color:var(--accent2);margin:32px 0 12px;letter-spacing:0.05em">Tier 2 — Stretch reads (Phase II)</h3>
+  <div class="book-grid">
+    <div class="book"><div class="book-tier t2">Tier 2 · literary fiction</div><div class="book-title">Klara and the Sun</div><div class="book-author">Kazuo Ishiguro</div><div class="book-why">An AI narrator who watches a sick child. Quiet, devastating, and weirdly relevant to your generation.</div><div class="book-pages">~303 pages</div></div>
+    <div class="book"><div class="book-tier t2">Tier 2 · literary fiction</div><div class="book-title">Never Let Me Go</div><div class="book-author">Kazuo Ishiguro</div><div class="book-why">A boarding school where something is very wrong. The author makes you figure it out slowly. Will gut-punch you.</div><div class="book-pages">~288 pages</div></div>
+    <div class="book"><div class="book-tier t2">Tier 2 · sport / performance</div><div class="book-title">Peak</div><div class="book-author">Anders Ericsson</div><div class="book-why">The science behind getting good at anything. Deliberate practice. Read this and your training changes.</div><div class="book-pages">~336 pages</div></div>
+    <div class="book"><div class="book-tier t2">Tier 2 · nonfiction history</div><div class="book-title">Sapiens</div><div class="book-author">Yuval Noah Harari</div><div class="book-why">A short history of humankind. Big, opinionated, occasionally wrong, always interesting. Great Phase II read.</div><div class="book-pages">~443 pages</div></div>
+    <div class="book"><div class="book-tier t2">Tier 2 · contemporary fiction</div><div class="book-title">The Curious Incident of the Dog in the Night-Time</div><div class="book-author">Mark Haddon</div><div class="book-why">A 15-year-old narrator with autism investigates a neighbour's dead dog and uncovers more than he bargained for. Funny, strange, oddly moving. You'll never forget the voice.</div><div class="book-pages">~226 pages</div></div>
+    <div class="book"><div class="book-tier t2">Tier 2 · memoir</div><div class="book-title">Educated</div><div class="book-author">Tara Westover</div><div class="book-why">Girl raised by survivalists in Idaho who'd never been to school ends up at Cambridge. True story. Unbelievable.</div><div class="book-pages">~352 pages</div></div>
+  </div>
+  <h3 style="font-family:'Bebas Neue';font-size:20px;color:var(--purple);margin:32px 0 12px;letter-spacing:0.05em">Tier 3 — Proper adult-level (Phase III)</h3>
+  <div class="book-grid">
+    <div class="book"><div class="book-tier t3">Tier 3 · classic</div><div class="book-title">1984</div><div class="book-author">George Orwell</div><div class="book-why">The dystopia every other dystopia copies. Surveillance, language, truth. Read this before TikTok eats your brain.</div><div class="book-pages">~328 pages</div></div>
+    <div class="book"><div class="book-tier t3">Tier 3 · classic</div><div class="book-title">To Kill a Mockingbird</div><div class="book-author">Harper Lee</div><div class="book-why">A six-year-old narrates a trial in Alabama. Justice, courage, growing up. Earns its reputation.</div><div class="book-pages">~281 pages</div></div>
+    <div class="book"><div class="book-tier t3">Tier 3 · classic</div><div class="book-title">Pride and Prejudice</div><div class="book-author">Jane Austen</div><div class="book-why">Sharper and funnier than every adaptation. The prose alone is worth it. Don't skip the dialogue.</div><div class="book-pages">~432 pages</div></div>
+    <div class="book"><div class="book-tier t3">Tier 3 · philosophy</div><div class="book-title">Man's Search for Meaning</div><div class="book-author">Viktor Frankl</div><div class="book-why">A psychiatrist survives Auschwitz and writes about why some people endure. Short. Devastating. Important.</div><div class="book-pages">~165 pages</div></div>
+    <div class="book"><div class="book-tier t3">Tier 3 · classic / political</div><div class="book-title">Animal Farm</div><div class="book-author">George Orwell</div><div class="book-why">Farm animals overthrow their human owner and build a new society. Then it goes wrong. Short, savage, perfect satire — every sentence earns its place.</div><div class="book-pages">~112 pages</div></div>
+    <div class="book"><div class="book-tier t3">Tier 3 · nonfiction</div><div class="book-title">Thinking, Fast and Slow</div><div class="book-author">Daniel Kahneman</div><div class="book-why">How your brain actually makes decisions. Two systems. You'll never trust your gut the same way. Dense but rewarding.</div><div class="book-pages">~499 pages</div></div>
+    <div class="book"><div class="book-tier t3">Tier 3 · classic</div><div class="book-title">The Picture of Dorian Gray</div><div class="book-author">Oscar Wilde</div><div class="book-why">A young man stays beautiful while a portrait ages and rots in his attic. Wickedly funny. Wickedly dark.</div><div class="book-pages">~254 pages</div></div>
+    <div class="book"><div class="book-tier t3">Tier 3 · classic</div><div class="book-title">Of Mice and Men</div><div class="book-author">John Steinbeck</div><div class="book-why">Two migrant workers — one big and slow, one small and sharp — chase a small dream in Depression-era California. Ends in a way you'll think about for years.</div><div class="book-pages">~107 pages</div></div>
+  </div>
+  <div class="rules" style="margin-top:36px">
+    <h3>Reading rules — read carefully</h3>
+    <ol>
+      <li><b>Annotation required.</b> Every book gets read with sticky notes or pencil margin notes. Minimum 15 annotations per book — questions, reactions, favourite lines, things that confused you. Dad checks the book.</li>
+      <li><b>Phase I — 1-page written response.</b> Theme + favourite character + one passage you loved with explanation of why. ~300 words minimum.</li>
+      <li><b>Phase II — 2-page analysis.</b> Argue something specific about the book. Use evidence. ~600 words. Plus oral discussion where dad asks follow-ups.</li>
+      <li><b>Phase III — 3-page essay with thesis.</b> Pick a real argument and defend it with quotes. ~900 words. No skimming, no SparkNotes shortcuts.</li>
+      <li><b>Final week — synthesis essay.</b> 2 pages connecting themes across all 8 books. What did you actually learn?</li>
+      <li><b>No skim test.</b> Dad will ask about a random middle chapter. If you can't answer, the book doesn't count.</li>
+      <li><b>Pace:</b> roughly one book every 10 days. You can read faster but writing/annotation must be done before next book starts.</li>
+    </ol>
+  </div>
+  <h2 class="section">Milestone rewards</h2>
+  <p style="color:var(--ink-dim);margin-bottom:18px;font-size:14px">Small wins along the way — because waiting 12 weeks for one reward is brutal.</p>
+  <div class="reward-grid">
+    <div class="reward" data-milestone="2"><div class="reward-when">End of week 2</div><div class="reward-what">Pick a movie night — your choice, no veto</div><div class="reward-lock">🔒</div></div>
+    <div class="reward" data-milestone="4"><div class="reward-when">End of phase I</div><div class="reward-what">£25 to spend at the next-comp merch table</div><div class="reward-lock">🔒</div></div>
+    <div class="reward" data-milestone="6"><div class="reward-when">Halfway point</div><div class="reward-what">Choose dinner out — anywhere in Bucharest, family goes</div><div class="reward-lock">🔒</div></div>
+    <div class="reward" data-milestone="8"><div class="reward-when">End of phase II</div><div class="reward-what">New TKD gear of your choice up to 300 RON</div><div class="reward-lock">🔒</div></div>
+    <div class="reward" data-milestone="10"><div class="reward-when">Week 10</div><div class="reward-what">A say in the iPhone case + screen protector + colour (black, white, soft pink)</div><div class="reward-lock">🔒</div></div>
+    <div class="reward" data-milestone="12"><div class="reward-when">Final unlock</div><div class="reward-what">📱 iPhone 17e (256GB). Earned, not given.</div><div class="reward-lock">🔒</div></div>
+  </div>
+  <div class="rules">
+    <h3>The rules of the game</h3>
+    <ol>
+      <li><b>5-of-7 rule.</b> Each week has 5 active days. You pick which 5. Two days off, your choice.</li>
+      <li><b>Eight books in 12 weeks.</b> Roughly one every 10 days. ≥2 from each tier required.</li>
+      <li><b>Reading minimums:</b> Phase I 30 min/day × 5; Phase II 40 min/day × 5; Phase III 45 min/day × 5.</li>
+      <li><b>The writing is the point.</b> Phase I: 1-page response. Phase II: 2-page analysis + oral defence. Phase III: 3-page essay with thesis. Final week: synthesis essay.</li>
+      <li><b>Annotation is non-negotiable.</b> 15+ margin notes per book minimum. The book is the proof.</li>
+      <li><b>Combo days = bonus.</b> Read + train + extra task in one day = streak counts double.</li>
+      <li><b>Jokers exist for a reason.</b> ADHD brain has off days. Use a token, move on. No guilt, no restart.</li>
+      <li><b>No phase skip without book completion.</b> All books for the previous phase finished + written + recapped before you advance.</li>
+      <li><b>Your data lives here.</b> Everything saves automatically.</li>
+    </ol>
+  </div>
+  <div class="reset"><button onclick="if(confirm('Reset everything? All progress lost.')){localStorage.removeItem('kayla_quest_v2');location.reload()}">Reset all progress</button></div>
+</div>
+<script>
+const PROGRAM = {
+  1: { weeks: [
+    {n:1, title:"Lay the foundation", sub:"Easy ramp. Get the system going.",
+      read:[{t:"Pick Book 1 from Tier 1 with dad — start reading",m:"day 1 of phase"},{t:"Read 30 min × 5 days",m:"with sticky notes / margin notes"},{t:"Hit 5 annotations by end of week",m:"questions, reactions, favourite lines"}],
+      body:[{t:"Static stretch routine — 15 min × 4 days",m:"hamstrings, hip flexors, splits prep"},{t:"Plank progression: 3 × 30 sec, every other day",m:"core stability for kicks"},{t:"100 air kicks (50 each leg) — 3 days",m:"front kick, focus on chamber"},{t:"10 burpees × 3 sets — 2 days",m:"explosive endurance"}]},
+    {n:2, title:"Add the spice", sub:"Finish Book 1 + first writing.",
+      read:[{t:"Read 30 min × 5 days",m:""},{t:"FINISH Book 1",m:"check annotations: 15 minimum"},{t:"Write 1-page response (300 words min)",m:"theme + character + favourite passage with explanation"},{t:"Verbal discussion with dad",m:"5 min, dad asks 3 follow-up questions, no notes"}],
+      body:[{t:"Stretching: 15 min × 4 days, push splits 1 cm closer",m:"measure on wall"},{t:"Hollow body hold: 3 × 20 sec, every other day",m:"gymnastics core"},{t:"Side kick technique — 50 each leg × 3 days",m:"slow & controlled, perfect chamber"},{t:"Calf raises: 3 × 25 — 3 days",m:"ankle bounce for sparring"}]},
+    {n:3, title:"Build the engine", sub:"Start Book 2.",
+      read:[{t:"Pick Book 2 from Tier 1 (different genre/tone from Book 1)",m:""},{t:"Read 30 min × 5 days",m:""},{t:"Hit 8 annotations by end of week",m:""}],
+      body:[{t:"Stretching: 20 min × 4 days",m:"hold each position 60 sec"},{t:"Plank: 3 × 45 sec — 3 days",m:""},{t:"Round kick technique — 50 each leg × 3 days",m:"focus on hip rotation"},{t:"Sprint intervals: 6 × 20 sec — 2 days",m:"any safe spot, full effort"}]},
+    {n:4, title:"Phase 1 finale", sub:"Lock in. Test what you built.",
+      read:[{t:"Read 30 min × 5 days",m:""},{t:"FINISH Book 2",m:"15+ annotations check"},{t:"Write 1-page response (300 words min)",m:"different angle from Book 1's response"},{t:"Verbal discussion + skim test",m:"dad picks a middle chapter, asks what happened"}],
+      body:[{t:"Stretching: 20 min × 5 days",m:"new PR on splits — measure"},{t:"Plank: 1 × 90 sec attempt",m:"once is enough"},{t:"Combo drill: 3 kicks in a row, no foot down — 30 reps each leg, 3 days",m:"balance + technique"},{t:"Phase 1 test day: 50 burpees for time",m:"record the time, beat it in phase 3"}]}
+  ]},
+  2: { weeks: [
+    {n:5, title:"Tier 2 begins", sub:"Stretch reads start. Power phase begins.",
+      read:[{t:"Pick Book 3 from Tier 2 (dad approves)",m:""},{t:"Read 40 min × 5 days",m:"bumped up 10 min"},{t:"Annotation pace: aim for 8+ this week",m:"deeper analysis notes, not just reactions"}],
+      body:[{t:"Plyometric jumps: 5 × 10 — 3 days",m:"squat to box / step / sturdy bench"},{t:"Stretching: 20 min × 4 days",m:"hold splits 90 sec each side"},{t:"Single-leg balance kicks: 30 sec each leg × 5 — 3 days",m:"slow chamber, hold, kick"},{t:"Push-ups: ladder 5-10-15-10-5 — 2 days",m:"upper body for guard strength"}]},
+    {n:6, title:"Halfway week", sub:"Finish Book 3. First real analysis.",
+      read:[{t:"Read 40 min × 5 days",m:""},{t:"FINISH Book 3",m:"15+ annotations check"},{t:"Write 2-page analysis (600 words min)",m:"argue something specific — character's choice, theme, ending"},{t:"Oral defence with dad — 10 min",m:"dad asks follow-ups, you defend your argument"}],
+      body:[{t:"Plyo jumps: 5 × 12 — 3 days",m:""},{t:"Hollow body: 3 × 30 sec — 3 days",m:""},{t:"Sparring footwork drill: 3 min × 5 rounds — 3 days",m:"on the spot, in front of mirror"},{t:"Hip mobility flow: 15 min × 3 days",m:"YouTube: '90/90 hip mobility'"}]},
+    {n:7, title:"Strength block", sub:"Start Book 4. Pick something different.",
+      read:[{t:"Pick Book 4 from Tier 2 (different from Book 3 — fiction vs nonfiction switch)",m:""},{t:"Read 40 min × 5 days",m:""},{t:"Mid-book check-in with dad — what's the argument so far?",m:"verbal, 5 min"}],
+      body:[{t:"Bodyweight squats: 4 × 25 — 3 days",m:"slow descent, fast up"},{t:"Pistol squat progression — every other day",m:"start with assisted on doorframe"},{t:"Round kick on pad/bag: 100 each leg — 2 days",m:"if no pad, against folded mat"},{t:"Cooldown stretch: 15 min × 5 days",m:"non-negotiable"}]},
+    {n:8, title:"Phase 2 finale", sub:"Finish Book 4. Squeeze in Book 5 (Tier 2 short).",
+      read:[{t:"FINISH Book 4 + 2-page analysis (600 words)",m:"oral defence with dad"},{t:"Pick a SHORTER Tier 2 book as Book 5 — start it",m:"e.g. Klara and the Sun, Never Let Me Go"},{t:"Read 40 min × 5 days",m:""},{t:"Get at least 60% through Book 5 by week-end",m:""}],
+      body:[{t:"Plyo jumps: 5 × 15 — 3 days",m:""},{t:"Plank: 1 × 2 min attempt",m:"new PR"},{t:"Pattern run-through: full diligence on your current pattern × 5 — 3 days",m:"slow, perfect, then full speed"},{t:"Phase 2 test day: 60 burpees for time, beat week 4",m:"compare to week 4 result"}]}
+  ]},
+  3: { weeks: [
+    {n:9, title:"Self-directed begins", sub:"Finish Book 5. Step into Tier 3.",
+      read:[{t:"FINISH Book 5 + 2-page analysis (carry over from Phase II)",m:"oral defence"},{t:"Pick Book 6 from Tier 3 — your first proper adult book",m:"dad will offer 3 options, you pick"},{t:"Read 45 min × 5 days",m:"longer minimum, harder text"},{t:"10+ annotations + 1 confused-passage flagged for discussion",m:"Tier 3 books should confuse you sometimes — that's the point"}],
+      body:[{t:"Design your own kick combo (3 kicks min) and drill it × 50 reps × 3 days",m:"creative, ITF-rules legal"},{t:"Stretching: 20 min × 5 days",m:""},{t:"Plyo jumps: 5 × 15 — 3 days",m:""},{t:"YOUR CHOICE: 1 extra physical task you design",m:"explain it to dad first"}]},
+    {n:10, title:"First Tier 3 essay", sub:"Finish Book 6. Write a real essay.",
+      read:[{t:"Read 45 min × 5 days",m:""},{t:"FINISH Book 6",m:"20+ annotations check"},{t:"Write 3-page essay with a clear thesis (900 words min)",m:"argument + textual evidence + counter-argument"},{t:"Oral defence — 15 min",m:"dad probes the weakest point of your argument"}],
+      body:[{t:"Sparring scenarios: shadow-spar 3 min × 6 rounds — 3 days",m:"imagine specific opponent types"},{t:"Pattern: full speed × 10 reps — 3 days",m:"video one and watch back"},{t:"Conditioning: 4 × 1 min round kicks max effort — 2 days",m:"30 sec rest"},{t:"Stretching: 20 min × 5 days",m:""}]},
+    {n:11, title:"The grind", sub:"Penultimate week. Book 7. Don't lose the plot.",
+      read:[{t:"Pick Book 7 from Tier 3",m:"different style from Book 6 — if Book 6 was fiction, try Frankl or Kahneman"},{t:"Read 45 min × 5 days",m:""},{t:"FINISH Book 7 + 3-page essay (900 words)",m:"if it's a long Tier 3 like Sapiens or Kahneman, this is intense — start strong"},{t:"Oral defence",m:""}],
+      body:[{t:"YOUR FULL PROGRAM — design the week",m:"4 physical tasks of your choosing, run by dad Monday"},{t:"Minimum: 3 stretching days, 2 explosive days, 2 technique days",m:"the floor"},{t:"Mock test: full warm-up + pattern + sparring rounds — 1 day",m:"like a grading day"}]},
+    {n:12, title:"FINAL WEEK", sub:"Book 8 + the synthesis essay. The phone is in the box already.",
+      read:[{t:"Pick Book 8 — the final one — Tier 3",m:"a SHORT one if energy is low: Animal Farm (112pp), Of Mice and Men (107pp), Frankl (165pp), Dorian Gray (254pp)"},{t:"Read 45 min × 5 days",m:""},{t:"FINISH Book 8 + 3-page essay",m:""},{t:"SYNTHESIS ESSAY: 2 pages connecting themes across ALL 8 books",m:"what did you actually learn? this is the one dad reads twice."}],
+      body:[{t:"Stretching: 20 min × 5 days, final splits PR attempt",m:"measure and photograph"},{t:"Final test: 75 burpees for time",m:"beat both previous test days"},{t:"Pattern + 3 sparring rounds — videoed for the family",m:"showcase day"},{t:"REST DAY before phone unlock",m:"earned"}]}
+  ]}
+};
+
+let state = { tasks: {}, jokers: {1:[false,false,false], 2:[false,false,false], 3:[false,false,false]} };
+let currentPhase = 1;
+
+function loadState(){
+  try { const raw = localStorage.getItem('kayla_quest_v2'); if(raw){ state = JSON.parse(raw); } } catch(e){}
+}
+function saveState(){
+  try { localStorage.setItem('kayla_quest_v2', JSON.stringify(state)); } catch(e){ console.error(e); }
+}
+function taskKey(week, group, idx){ return `w${week}_${group}_${idx}`; }
+
+function renderWeeks(){
+  const container = document.getElementById('weeks-container');
+  container.innerHTML = '';
+  PROGRAM[currentPhase].weeks.forEach(wk => {
+    const totalTasks = wk.read.length + wk.body.length;
+    let doneTasks = 0;
+    wk.read.forEach((_,i)=>{ if(state.tasks[taskKey(wk.n,'r',i)]) doneTasks++; });
+    wk.body.forEach((_,i)=>{ if(state.tasks[taskKey(wk.n,'b',i)]) doneTasks++; });
+    const isComplete = doneTasks === totalTasks;
+    const wkEl = document.createElement('div');
+    wkEl.className = 'week' + (isComplete ? ' complete' : '');
+    wkEl.innerHTML = `
+      <div class="week-head" onclick="this.parentElement.classList.toggle('open')">
+        <div class="week-num">W${wk.n}</div>
+        <div class="week-title"><h3>${wk.title}</h3><p>${wk.sub}</p></div>
+        <div class="week-prog">${doneTasks}/${totalTasks}</div>
+        <div class="week-chev">›</div>
+      </div>
+      <div class="week-body"><div class="week-content">
+        <div class="group"><div class="group-label read"><span class="badge">READ</span> books · annotation · writing</div>${wk.read.map((t,i)=>renderTask(wk.n,'r',i,t)).join('')}</div>
+        <div class="group"><div class="group-label body"><span class="badge">BODY</span> physical &amp; taekwondo</div>${wk.body.map((t,i)=>renderTask(wk.n,'b',i,t)).join('')}</div>
+      </div></div>`;
+    container.appendChild(wkEl);
+  });
+}
+function renderTask(week,group,idx,task){
+  const k = taskKey(week,group,idx);
+  const done = state.tasks[k];
+  return `<div class="task ${done?'done':''}" onclick="toggleTask('${k}')"><div class="check"></div><div><div class="task-text">${task.t}</div>${task.m ? `<div class="task-meta">${task.m}</div>` : ''}</div></div>`;
+}
+function renderTokens(){
+  const row = document.getElementById('token-row'); row.innerHTML = '';
+  state.jokers[currentPhase].forEach((used,i)=>{
+    const t = document.createElement('button');
+    t.className = 'joker' + (used?' used':'');
+    t.innerHTML = used ? '×' : '★';
+    t.onclick = () => {
+      if(used) return;
+      if(confirm(`Use a phase ${currentPhase} joker? You'll have ${state.jokers[currentPhase].filter(x=>!x).length-1} left in this phase.`)){
+        state.jokers[currentPhase][i] = true; saveState(); render();
+      }
+    };
+    row.appendChild(t);
+  });
+}
+function renderStats(){
+  let total = 0, done = 0, books = 0, weeksDone = 0;
+  for(let p=1; p<=3; p++){
+    PROGRAM[p].weeks.forEach(wk=>{
+      const wkTotal = wk.read.length + wk.body.length;
+      let wkDone = 0;
+      wk.read.forEach((tk,i)=>{ total++; if(state.tasks[taskKey(wk.n,'r',i)]){ done++; wkDone++; if(tk.t.toUpperCase().startsWith('FINISH BOOK')) books++; } });
+      wk.body.forEach((_,i)=>{ total++; if(state.tasks[taskKey(wk.n,'b',i)]){ done++; wkDone++; } });
+      if(wkDone === wkTotal) weeksDone++;
+    });
+  }
+  const pct = total ? Math.round((done/total)*100) : 0;
+  document.getElementById('pct').textContent = pct + '%';
+  document.getElementById('books').textContent = books + '/8';
+  let streak = 0;
+  outer: for(let p=1;p<=3;p++){
+    for(const wk of PROGRAM[p].weeks){
+      const wkTotal = wk.read.length + wk.body.length;
+      let wkDone = 0;
+      wk.read.forEach((_,i)=>{ if(state.tasks[taskKey(wk.n,'r',i)]) wkDone++; });
+      wk.body.forEach((_,i)=>{ if(state.tasks[taskKey(wk.n,'b',i)]) wkDone++; });
+      if(wkDone === wkTotal) streak++; else break outer;
+    }
+  }
+  document.getElementById('streak').textContent = streak;
+  let tokensLeft = 0;
+  for(let p=1;p<=3;p++){ tokensLeft += state.jokers[p].filter(x=>!x).length; }
+  document.getElementById('tokens-left').textContent = tokensLeft;
+  document.getElementById('megabar').style.width = pct + '%';
+  document.getElementById('megabar-text').textContent = `${done} / ${total} tasks · ${weeksDone} of 12 weeks complete`;
+  document.querySelectorAll('.reward').forEach(r=>{
+    const ms = parseInt(r.dataset.milestone);
+    if(weeksDone >= ms){ r.classList.add('unlocked'); r.querySelector('.reward-lock').textContent = '🔓'; }
+    else { r.classList.remove('unlocked'); r.querySelector('.reward-lock').textContent = '🔒'; }
+  });
+}
+function toggleTask(k){ state.tasks[k] = !state.tasks[k]; saveState(); render(); }
+function render(){ renderWeeks(); renderTokens(); renderStats(); }
+document.querySelectorAll('.phase-tab').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.phase-tab').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    currentPhase = parseInt(btn.dataset.phase);
+    render();
+  });
+});
+(()=>{ loadState(); render(); })();
+</script>
+</body>
+</html>
